@@ -13,7 +13,6 @@ const App = () => {
   useEffect(() => {
     fetchUsers();
     fetchLeaderboard();
-    // eslint-disable-next-line
   }, []);
 
   const fetchUsers = async () => {
