@@ -30,7 +30,7 @@ const claimPoints = async (req, res) => {
 };
 
 const getLeaderboard = async (req, res) => {
-    const users = await User.find().sort({ totalPoints: -1 }).limit(10);
+    const users = await User.find().sort({ totalPoints: -1 });
     const ranked = users.map((user, index) => ({
         name: user.name,
         totalPoints: user.totalPoints,

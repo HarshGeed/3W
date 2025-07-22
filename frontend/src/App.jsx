@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import './App.css';
 
 const API_BASE = 'http://localhost:5000/api/users';
 
@@ -14,6 +13,7 @@ const App = () => {
   useEffect(() => {
     fetchUsers();
     fetchLeaderboard();
+    // eslint-disable-next-line
   }, []);
 
   const fetchUsers = async () => {
@@ -57,20 +57,26 @@ const App = () => {
   };
 
   return (
-    <div className="leaderboard-bg">
-      <div className="leaderboard-container">
-        <h1 className="leaderboard-title">Wealth Leaderboard</h1>
-        <form onSubmit={handleAddUser} className="add-user-row">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-yellow-50 to-yellow-200">
+      <div className="w-full max-w-xl h-screen bg-white rounded-2xl shadow-2xl p-8 flex flex-col justify-start overflow-y-auto">
+        <h1 className="text-3xl font-bold text-center mb-6 text-yellow-700">Wealth Leaderboard</h1>
+        <form onSubmit={handleAddUser} className="flex gap-2 mb-4">
           <input
+            className="flex-1 border border-yellow-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400"
             placeholder="Add new user..."
             value={newUser}
             onChange={e => setNewUser(e.target.value)}
             disabled={loading}
           />
-          <button type="submit" disabled={loading}>Add</button>
+          <button
+            type="submit"
+            className="bg-yellow-400 hover:bg-yellow-500 text-white font-semibold px-4 py-2 rounded"
+            disabled={loading}
+          >Add</button>
         </form>
-        <div className="user-select-row">
+        <div className="flex items-center gap-4 mb-6">
           <select
+            className="flex-1 border border-yellow-300 rounded px-3 py-2"
             value={selectedUser}
             onChange={e => setSelectedUser(e.target.value)}
             disabled={loading}
@@ -79,35 +85,52 @@ const App = () => {
               <option key={user._id} value={user._id}>{user.name}</option>
             ))}
           </select>
-          <button onClick={handleClaim} disabled={loading || !selectedUser}>Claim</button>
+          <button
+            onClick={handleClaim}
+            className="bg-yellow-500 hover:bg-yellow-600 text-white font-bold px-6 py-2 rounded shadow"
+            disabled={loading || !selectedUser}
+          >Claim</button>
         </div>
         {claimResult !== null && (
-          <div className="claim-result">
+          <div className="text-center mb-4 text-lg font-semibold text-green-600">
             +{claimResult} points awarded!
           </div>
         )}
-        <table className="leaderboard-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>User</th>
-              <th>Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            {leaderboard.map((user, idx) => (
-              <tr key={user._id} className={`rank-${idx + 1}`}>
-                <td>
-                  {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : user.rank}
-                </td>
-                <td>{user.name}</td>
-                <td>{user.totalPoints}</td>
+        <div className="overflow-y-auto flex-1">
+          <table className="min-w-full text-center">
+            <thead>
+              <tr className="bg-yellow-100">
+                <th className="py-2 px-4">Rank</th>
+                <th className="py-2 px-4">User</th>
+                <th className="py-2 px-4">Points</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {leaderboard.map((user, idx) => (
+                <tr
+                  key={user._id}
+                  className={
+                    idx === 0
+                      ? 'bg-yellow-200 font-bold'
+                      : idx === 1
+                      ? 'bg-gray-200 font-semibold'
+                      : idx === 2
+                      ? 'bg-orange-100 font-semibold'
+                      : 'bg-white'
+                  }
+                >
+                  <td className="py-2 px-4">
+                    {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : idx + 1}
+                  </td>
+                  <td className="py-2 px-4">{user.name}</td>
+                  <td className="py-2 px-4">{user.totalPoints}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-6 text-gray-500 text-sm text-center">Built by Harsh Kumar Geed</div>
       </div>
-      <div className="footer-note">Made with ❤️ using React</div>
     </div>
   );
 };
